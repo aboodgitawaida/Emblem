@@ -140,12 +140,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct PanelRoot: View {
     @ObservedObject var model: NowPlayingModel
     var openCount = 0   // a fresh player each open, so scrolling text starts from the beginning
+    /// False while the panel is hidden. An ordered-out window keeps its SwiftUI views alive, so the
+    /// player's animations (marquee, living background, foil logo) would keep redrawing at 30 fps
+    /// with nobody looking: ~15-20% of a core on brand tracks. Closed, the panel holds nothing.
+    var isOpen = false
 
     var body: some View {
         VStack(spacing: 0) {
-            PlayerView(model: model)
-                .id(openCount)
-                .shadow(color: .black.opacity(0.28), radius: 18, y: 8)
+            if isOpen {
+                PlayerView(model: model)
+                    .id(openCount)
+                    .shadow(color: .black.opacity(0.28), radius: 18, y: 8)
+            }
             Spacer(minLength: 0)
         }
         .padding(.top, PlayerPanel.shadowInset / 2)
@@ -193,7 +199,7 @@ final class PlayerPanel: NSPanel {
     func show(below anchor: NSRect, menuBarBottom: CGFloat) {
         self.anchor = anchor
         openCount += 1
-        hosting.rootView = PanelRoot(model: model, openCount: openCount)
+        hosting.rootView = PanelRoot(model: model, openCount: openCount, isOpen: true)
         let size = Self.size
         setContentSize(size)
         let screen = NSScreen.screens.first { $0.frame.intersects(anchor) } ?? NSScreen.main
@@ -228,6 +234,7 @@ final class PlayerPanel: NSPanel {
         monitors.forEach(NSEvent.removeMonitor)
         monitors.removeAll()
         orderOut(nil)
+        hosting.rootView = PanelRoot(model: model, openCount: openCount, isOpen: false)
         onDismiss?()
     }
 }
