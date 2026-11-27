@@ -4,7 +4,9 @@ let args = CommandLine.arguments
 
 // Debug helpers: `Emblem --selftest`, `Emblem --check-artists`, `Emblem --render-frames <dir>`, `Emblem --palette <image>…`.
 if args.contains("--selftest") {
-    exit(ArtistMatcher.selfTest() ? 0 : 1)
+    let matcherOK = ArtistMatcher.selfTest()
+    let parserOK = AdapterStreamParser.selfTest()
+    exit(matcherOK && parserOK ? 0 : 1)
 }
 if args.contains("--check-artists") {
     // Lists every artist that loads, and explains any folder that doesn't.

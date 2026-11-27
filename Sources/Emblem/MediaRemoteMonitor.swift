@@ -12,7 +12,7 @@ final class MediaRemoteMonitor {
     private let dir: URL
     private var process: Process?
     private var payload: [String: Any] = [:]
-    private var buffer = Data()
+    private var parser: AdapterStreamParser?
     private var restarts = 0
 
     init?() {
@@ -61,10 +61,19 @@ final class MediaRemoteMonitor {
         let pipe = Pipe()
         p.standardOutput = pipe
         p.standardError = FileHandle.nullDevice
+        // Lines are split and parsed off the main thread: some sources (Safari web video) send a
+        // single 30+ MB line of base64 artwork, which used to freeze the UI and pin a core.
+        let parser = AdapterStreamParser()
+        self.parser = parser
         pipe.fileHandleForReading.readabilityHandler = { [weak self] h in
             let chunk = h.availableData
-            guard !chunk.isEmpty else { return }
-            DispatchQueue.main.async { MainActor.assumeIsolated { self?.consume(chunk) } }
+            guard !chunk.isEmpty, let snapshot = parser.feed(chunk) else { return }
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard let self, self.parser === parser else { return }   // ignore a stream that has exited
+                    self.apply(snapshot)
+                }
+            }
         }
         p.terminationHandler = { [weak self] _ in
             pipe.fileHandleForReading.readabilityHandler = nil
@@ -77,31 +86,21 @@ final class MediaRemoteMonitor {
 
     private func streamExited() {
         process = nil
-        info = nil; payload = [:]; buffer = Data()
+        parser = nil
+        info = nil; payload = [:]; artworkImage = nil
         onChange?()
         restarts += 1
         guard restarts <= 5 else { isAvailable = false; Log.write("adapter keeps exiting; giving up"); return }
         DispatchQueue.main.asyncAfter(deadline: .now() + Double(restarts) * 2) { [weak self] in self?.launchStream() }
     }
 
-    private func consume(_ chunk: Data) {
-        buffer.append(chunk)
-        while let nl = buffer.firstIndex(of: UInt8(ascii: "\n")) {
-            let line = buffer[buffer.startIndex..<nl]
-            buffer.removeSubrange(buffer.startIndex...nl)
-            guard let obj = try? JSONSerialization.jsonObject(with: line) as? [String: Any],
-                  let p = obj["payload"] as? [String: Any] else { continue }
-            restarts = 0
-            if obj["diff"] as? Bool == true {
-                for (k, v) in p { if v is NSNull { payload.removeValue(forKey: k) } else { payload[k] = v } }
-            } else {
-                payload = p.filter { !($0.value is NSNull) }
-            }
-            rebuild()
-        }
+    private func apply(_ snapshot: AdapterStreamParser.Snapshot) {
+        restarts = 0
+        payload = snapshot.payload
+        artworkImage = snapshot.artwork
+        rebuild()
     }
 
-    private var artworkKey: String?
     private var artworkImage: NSImage?
 
     private func rebuild() {
@@ -113,14 +112,6 @@ final class MediaRemoteMonitor {
         func micros(_ k: String) -> Double { ((payload[k] as? NSNumber)?.doubleValue ?? 0) / 1_000_000 }
         let ts = micros("timestampEpochMicros")
         let parent = payload["parentApplicationBundleIdentifier"] as? String
-
-        if let b64 = payload["artworkData"] as? String {
-            let key = String(b64.prefix(64)) + "\(b64.count)"
-            if key != artworkKey {
-                artworkKey = key
-                artworkImage = Data(base64Encoded: b64).flatMap(NSImage.init(data:))
-            }
-        } else { artworkKey = nil; artworkImage = nil }
 
         // Prefer the parent application when the adapter provides one. This identifies Apple Music
         // as com.apple.Music instead of the MediaRemote helper and lets the normal player path use
