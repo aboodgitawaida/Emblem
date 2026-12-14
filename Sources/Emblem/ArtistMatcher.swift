@@ -108,15 +108,13 @@ enum ArtistMatcher {
             ("J. Cole, Lil Baby", "pride.is.the.devil", "cole"),
             ("Drake", "First Person Shooter (feat. J. Cole)", "ovo"),
             ("21 Savage", "a lot (feat. J. Cole)", "savage"),      // the lead artist wins
-            ("Kendrick Lamar", "Like That", "kendrick"),
+            ("Kendrick Lamar", "Like That", nil),
             ("Cole Swindell", "Song", nil),
-            // MF DOOM, Wu-Tang Clan, 21 Savage, Billie Eilish, Lil Peep
+            // MF DOOM, 21 Savage, Billie Eilish, Lil Peep
             ("MF DOOM", "Doomsday", "doom"),
             ("DOOM", "Gazzillion Ear", "doom"),
             ("Madvillain", "Accordion", nil),                        // a group, not the DOOM credit
             ("Danger Doom", "Sofa King", nil),
-            ("Wu-Tang Clan", "C.R.E.A.M.", "wutang"),
-            ("Wu-Tang Clan, Method Man", "Song", "wutang"),
             ("21 Savage", "redrum", "savage"),
             ("21 Savage, Metro Boomin", "Runnin", "savage"),
             ("Drake", "Rich Flex (with 21 Savage)", "ovo"),
@@ -126,11 +124,6 @@ enum ArtistMatcher {
             ("Lil Peep", "Star Shopping", "peep"),
             ("Lil Peep, XXXTENTACION", "Falling Down", "peep"),
             ("Lil Peeps", "Song", nil),
-            ("Kendrick Lamar", "Not Like Us", "kendrick"),
-            ("Kendrick Lamar, SZA", "luther", "kendrick"),
-            ("Kendrick Lamar", "Poetic Justice (feat. Drake)", "kendrick"),
-            ("Future", "Like That (feat. Kendrick Lamar)", "kendrick"),
-            ("Kendrick Lamarr", "Song", nil),
             ("Lil Yachty", "Poland", "yachty"),
             ("Concrete Boys", "Bring Em Out", "yachty"),
             ("Lil Yachty, Drake", "Oprah's Bank Account", "yachty"),

@@ -45,19 +45,14 @@ Every album gets its own look. The colours come straight from the cover, so *AST
 </p>
 
 <p align="center">
-  <img src="docs/player-kendrick.png" alt="The player during Money Trees by Kendrick Lamar, from good kid, m.A.A.d city" width="32%">
   <img src="docs/player-billie.png" alt="The player during WILDFLOWER by Billie Eilish, from HIT ME HARD AND SOFT" width="32%">
   <img src="docs/player-savage.png" alt="The player during Brand New Draco by 21 Savage, from SAVAGE MODE II" width="32%">
+  <img src="docs/player-peep.png" alt="The player during Falling Down by Lil Peep, from Come Over When You're Sober, Pt. 2" width="32%">
 </p>
 
 <p align="center">
-  <img src="docs/player-peep.png" alt="The player during Falling Down by Lil Peep, from Come Over When You're Sober, Pt. 2" width="32%">
   <img src="docs/player-yachty.png" alt="The player during Lil Mega Minion by Lil Yachty" width="32%">
   <img src="docs/player-doom.png" alt="The player during Doomsday by MF DOOM, from Operation: Doomsday" width="32%">
-</p>
-
-<p align="center">
-  <img src="docs/player-wutang.png" alt="The player during C.R.E.A.M. by Wu-Tang Clan, from Enter the Wu-Tang (36 Chambers)" width="32%">
   <img src="docs/player-pop-smoke.png" alt="The player during The Woo by Pop Smoke, from Shoot For The Stars Aim For The Moon" width="32%">
 </p>
 

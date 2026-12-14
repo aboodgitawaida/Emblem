@@ -5,7 +5,7 @@ import SwiftUI
 /// progress 0 = play.circle, 1 = the brand's logo. Images are templates, so macOS tints them for light/dark menu bars.
 enum StatusIconRenderer {
     /// 24 × 22pt: room for logos ~22% bigger than the original 18pt square, so their details read at a glance.
-    /// Wide logos (Cactus Jack, the flower, the W) get the extra width. The idle play.circle keeps its own size.
+    /// Wide logos (Cactus Jack, the flower) get the extra width. The idle play.circle keeps its own size.
     static let canvas = NSSize(width: 24, height: 22)
 
     static let circleSymbol: NSImage = {

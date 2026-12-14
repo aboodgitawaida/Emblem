@@ -24,13 +24,11 @@ SONGS = [
     ("tyler", "tyler", "See You Again (feat. Kali Uchis)", "Tyler, The Creator", "Flower Boy", "Flower Boy"),
     # Born Sinner's well-known cover (the chrome head and gold crown) is filed as the deluxe edition on iTunes.
     ("cole", "cole", "Power Trip (feat. Miguel)", "J. Cole", "Born Sinner (Deluxe Version)", "Born Sinner"),
-    ("kendrick", "kendrick", "Money Trees", "Kendrick Lamar", "good kid, m.A.A.d city", "good kid, m.A.A.d city"),
     ("billie", "billie", "WILDFLOWER", "Billie Eilish", "HIT ME HARD AND SOFT", "HIT ME HARD AND SOFT"),
     ("savage", "savage", "Brand New Draco", "21 Savage", "SAVAGE MODE II", "SAVAGE MODE II"),
     ("peep", "peep", "Falling Down - Bonus Track", "Lil Peep", "Come Over When You're Sober, Pt. 2", "Come Over When You're Sober, Pt. 2"),
     ("yachty", "yachty", "Lil Mega Minion", "Lil Yachty", "Lil Mega Minion", "Lil Mega Minion"),
     ("doom", "doom", "Doomsday", "MF DOOM", "Operation: Doomsday", "Operation: Doomsday"),
-    ("wutang", "wutang", "C.R.E.A.M.", "Wu-Tang Clan", "Enter the Wu-Tang (36 Chambers)", "Enter the Wu-Tang (36 Chambers)"),
     ("pop-smoke", "pop-smoke", "The Woo (feat. 50 Cent & Roddy Ricch)", "Pop Smoke", "Shoot For The Stars Aim For The Moon", "Shoot For The Stars Aim For The Moon"),
 ]
 

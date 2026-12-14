@@ -13,8 +13,8 @@ const root = process.cwd();
 const artistsDir = path.join(root, "Artists");
 
 // Order the banner's logo row by how recognisable the mark is, then anything new alphabetically.
-const preferred = ["ovo", "travis", "xo", "kanye", "tyler", "cole", "kendrick", "billie",
-  "savage", "peep", "yachty", "doom", "wutang", "pop-smoke"];
+const preferred = ["ovo", "travis", "xo", "kanye", "tyler", "cole", "billie",
+  "savage", "peep", "yachty", "doom", "pop-smoke"];
 const ids = fs.readdirSync(artistsDir).filter((d) => fs.existsSync(path.join(artistsDir, d, "artist.json")));
 ids.sort((a, b) => {
   const ia = preferred.indexOf(a), ib = preferred.indexOf(b);
